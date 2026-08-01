@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <meta name="color-scheme" content="light" />
+  <title>星火硬件助理 — 讯飞智能办公本 RAG 知识库</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%2338bdf8'/><stop offset='100%' stop-color='%230284c7'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='url(%23g)'/><text x='16' y='22' text-anchor='middle' fill='white' font-size='17' font-weight='800' font-family='sans-serif'>讯</text></svg>" />
+  <link rel="stylesheet" href="/static/styles.css?v=image-preview1" />
+  <link rel="stylesheet" href="/static/theme-modules.css" />
+</head>
+<body>
+  <div class="app-ambient" aria-hidden="true"></div>
+  <div class="app" data-view="chat">
+    <!-- ====== 左侧导航 ====== -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-label="讯飞星火">讯</div>
+        <div>
+          <div class="brand-title">星火硬件助理</div>
+          <div class="brand-sub">Spark · Hardware Agent</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <!-- 智能助手 -->
+        <button class="nav-item active" data-view="chat" type="button" aria-label="智能助手">
+          <span class="nav-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12c0 1.6.4 3.1 1.1 4.4L2 22l5.6-1.1C9 21.6 10.4 22 12 22z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 11h.01M12 11h.01M16 11h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">智能助手</span>
+          <span class="badge" id="chatBadge" data-count="0">0</span>
+        </button>
+
+        <!-- 知识库 -->
+        <button class="nav-item" data-view="kb" type="button" aria-label="知识库">
+          <span class="nav-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 7h6M9 11h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">知识库</span>
+        </button>
+
+        <!-- 硬件设备 -->
+        <button class="nav-item" data-view="devices" type="button" aria-label="硬件设备">
+          <span class="nav-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="6" y="2" width="12" height="17" rx="3" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M8 22h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M12 19v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="12" cy="8" r="2" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+          </span>
+          <span class="nav-label">硬件设备</span>
+        </button>
+
+        <!-- 系统设置 -->
+        <button class="nav-item" data-view="settings" type="button" aria-label="系统设置">
+          <span class="nav-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a1.92 1.92 0 0 1-2.7 2.72l-.08-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.08.06a1.92 1.92 0 0 1-2.72-2.7l.06-.08a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.08a1.92 1.92 0 0 1 2.7-2.72l.08.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1.08 1.51 1.65 1.65 0 0 0 1.82-.33l.08-.06a1.92 1.92 0 0 1 2.72 2.7l-.06.08a1.65 1.65 0 0 0-.33 1.82V9c.26.54.89.91 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1.08z" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+          </span>
+          <span class="nav-label">系统设置</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="user-chip">
+          <div class="avatar">T</div>
+          <div>
+            <div class="user-name" id="userName">web_user</div>
+            <div class="user-role">培训学员 · 长沙 2026.07</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====== 中栏 ====== -->
+    <aside class="midbar" id="midbar"></aside>
+
+    <!-- ====== 主内容区 ====== -->
+    <main class="main" data-view="chat">
+      <header class="topbar">
+        <div class="crumb" id="crumb">智能助手 <span>/</span> 办公本问答</div>
+        <div class="top-actions">
+          <span class="meta-chip" id="clockChip">--</span>
+          <span class="meta-chip trace" id="traceInfo">RAG · rag_kb</span>
+          <button class="btn-contrast" id="btnContrast" type="button" title="高对比模式" aria-pressed="false">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M8 2v12a6 6 0 0 0 0-12z" fill="currentColor" stroke="none"/></svg>
+            对比
+          </button>
+          <button class="btn ghost" id="btnClearChat" type="button">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 4h12M5 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M13 4v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4"/></svg>
+            清空对话
+          </button>
+        </div>
+      </header>
+      <section class="content" id="content"></section>
+    </main>
+  </div>
+
+  <!-- ====== 知识详情抽屉 ====== -->
+  <div class="drawer hidden" id="drawer">
+    <div class="drawer-panel" role="dialog" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <div class="drawer-head-main">
+          <div class="drawer-kicker">K N O W L E D G E</div>
+          <h3 id="drawerTitle">知识详情</h3>
+          <div class="drawer-meta" id="drawerMeta"></div>
+        </div>
+        <button class="btn ghost drawer-close" id="drawerClose" type="button" aria-label="关闭">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+          关闭
+        </button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </div>
+  </div>
+
+  <!-- ====== 添加知识弹窗 ====== -->
+  <div class="kb-modal hidden" id="kbModal" aria-hidden="true">
+    <div class="kb-modal-card" role="dialog" aria-labelledby="kbModalTitle">
+      <div class="kb-modal-sticky">
+        <header class="kb-modal-head">
+          <div class="kb-modal-head-main">
+            <div class="kb-modal-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </div>
+            <div>
+              <div class="kb-modal-badge">CREATE</div>
+              <h2 id="kbModalTitle">添加知识</h2>
+              <p>新建硬件知识条目 · 自动入库 RAG 流水线</p>
+            </div>
+          </div>
+          <button class="kb-modal-x" id="kbModalClose" type="button" aria-label="关闭">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </header>
+        <div class="kb-modal-formbar">
+          <span class="bar-l">FORM PANEL</span>
+          <span class="bar-r">INPUT · 参数录入</span>
+        </div>
+      </div>
+
+      <div class="kb-modal-body">
+        <!-- 01 文档拖拽入库 -->
+        <div class="fld fld-hero">
+          <div class="fld-row">
+            <span class="fld-id">01</span>
+            <label>文档拖拽入库</label>
+            <span class="fld-tag">核心</span>
+          </div>
+          <p class="fld-hint">上传 PDF / DOCX / Markdown，系统将自动执行解析 → 切块 → 向量化 → 入库</p>
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="fldFiles" multiple accept=".pdf,.doc,.docx,.md,.txt" hidden />
+            <div class="dz-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 16V4M12 4L7 9M12 4l5 5"/>
+                <path d="M3 16v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/>
+              </svg>
+            </div>
+            <div class="dz-title">拖拽文件到此处，或点击选择</div>
+            <div class="dz-sub">仅新增文档增量入库，历史向量自动复用</div>
+            <ul class="dz-files" id="dzFiles"></ul>
+          </div>
+        </div>
+
+        <!-- 02 创建进度 -->
+        <div class="fld fld-pipeline">
+          <div class="fld-row">
+            <span class="fld-id">02</span>
+            <label>创建进度</label>
+            <span class="fld-tag" id="flowPctLabel">0%</span>
+          </div>
+          <div class="flow-progress">
+            <div class="flow-progress-bar" id="flowProgressBar" style="width:0%"></div>
+          </div>
+          <div class="flow-track" id="flowTrack">
+            <div class="flow-step" data-step="0"><span class="flow-num">1</span><div><b>文档解析</b><small>MinerU 云端</small></div></div>
+            <div class="flow-line" data-line="0"></div>
+            <div class="flow-step" data-step="1"><span class="flow-num">2</span><div><b>智能切块</b><small>标题感知分块</small></div></div>
+            <div class="flow-line" data-line="1"></div>
+            <div class="flow-step" data-step="2"><span class="flow-num">3</span><div><b>向量化</b><small>BGE Embedding</small></div></div>
+            <div class="flow-line" data-line="2"></div>
+            <div class="flow-step" data-step="3"><span class="flow-num">4</span><div><b>向量入库</b><small>Milvus + MySQL</small></div></div>
+          </div>
+          <div class="flow-msg" id="flowMsg">选择文件后点击「创建」，可实时查看后端进度</div>
+          <div class="flow-detail" id="flowDetail"></div>
+        </div>
+
+        <!-- 03-04 标题 & 分类 -->
+        <div class="fld-grid">
+          <div class="fld">
+            <div class="fld-row">
+              <span class="fld-id">03</span>
+              <label>标题 <i>*</i></label>
+            </div>
+            <input id="fldTitle" type="text" placeholder="如：科大讯飞智能办公本 Air3 产品说明书" />
+          </div>
+          <div class="fld">
+            <div class="fld-row">
+              <span class="fld-id">04</span>
+              <label>分类</label>
+            </div>
+            <input id="fldCategory" type="text" placeholder="如：使用指南" />
+          </div>
+        </div>
+
+        <!-- 05 标签 -->
+        <div class="fld">
+          <div class="fld-row">
+            <span class="fld-id">05</span>
+            <label>标签</label>
+          </div>
+          <input id="fldTags" type="text" placeholder="逗号分隔，如：办公本, 讯飞, X5 Pro" />
+        </div>
+
+        <!-- 06 知识类型 -->
+        <div class="fld">
+          <div class="fld-row">
+            <span class="fld-id">06</span>
+            <label>知识类型</label>
+          </div>
+          <div class="sev-row" id="sevRow">
+            <button type="button" class="sev-card active" data-sev="指南">
+              <span class="sev-dot info"></span>
+              <div>
+                <strong>指南</strong>
+                <small>操作说明与教程</small>
+              </div>
+            </button>
+            <button type="button" class="sev-card" data-sev="规格">
+              <span class="sev-dot warn"></span>
+              <div>
+                <strong>规格</strong>
+                <small>参数与性能对比</small>
+              </div>
+            </button>
+            <button type="button" class="sev-card" data-sev="排障">
+              <span class="sev-dot crit"></span>
+              <div>
+                <strong>排障</strong>
+                <small>异常排查与修复</small>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 07 正文补充 -->
+        <div class="fld fld-optional">
+          <div class="fld-row">
+            <span class="fld-id">07</span>
+            <label>正文补充 <span class="fld-opt">可选</span></label>
+          </div>
+          <textarea id="fldContent" rows="3" placeholder="可与附件一并入库，用于直接检索…"></textarea>
+        </div>
+      </div>
+
+      <footer class="kb-modal-foot">
+        <button class="btn ghost" id="kbModalCancel" type="button">取消</button>
+        <button class="btn kb-create" id="kbModalCreate" type="button">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>
+          创建
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=image-preview1"></script>
+</body>
+</html>

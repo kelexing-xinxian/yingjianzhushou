@@ -1,0 +1,41 @@
+# HTTP（MinerU 云端 API）
+requests>=2.31.0
+
+# BGE：ModelScope CLI 下载 + SentenceTransformers 推理
+# pip install modelscope
+# modelscope download --model BAAI/bge-large-zh-v1.5 --local_dir models/bge-large-zh-v1.5
+modelscope>=1.20.0
+sentence-transformers>=3.0.0
+torch>=2.0.0
+
+# Milvus Lite（本地 .db，无需 Docker）
+pymilvus[milvus_lite]>=2.4.0
+milvus-lite>=2.4.0
+
+# MySQL 源数据持久化
+pymysql>=1.1.0
+
+# 工具
+tqdm>=4.66.0
+Pillow>=10.0.0
+imageio-ffmpeg>=0.6.0
+
+# 可选：手册截图 OCR（未安装则自动跳过）
+# paddleocr>=2.7.0
+# paddlepaddle>=2.5.0
+rapidocr-onnxruntime>=1.4.4
+
+# Chinese-CLIP 依赖 transformers（一般已随 sentence-transformers 安装）
+transformers>=4.36.0
+
+# 智能办公本小助手 Web UI
+gradio>=4.0.0
+fastapi>=0.110.0
+uvicorn>=0.27.0
+python-multipart>=0.0.9
+
+# 可选：Query 缓存 / 会话记忆 / 限流（未配置 REDIS_URL 时自动降级为进程内）
+redis>=5.0.0
+
+# 可选：JWT 鉴权（未配置 JWT_SECRET 时使用 stub 软放行）
+PyJWT>=2.8.0

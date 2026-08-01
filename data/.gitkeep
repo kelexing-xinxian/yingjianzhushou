@@ -1,0 +1,4 @@
+# 数据目录占位
+# markdown/  → MinerU 输出
+# chunks/    → 切块 JSONL
+# milvus/    → rag.db

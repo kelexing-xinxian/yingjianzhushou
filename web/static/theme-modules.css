@@ -1,0 +1,478 @@
+/* ================================================================
+   Spark UI Refresh — 清新灵动主题覆盖层
+   模块理念：
+     chat     → 对话灵动 · 晴空青
+     kb       → 知识园地 · 碧青绿
+     devices  → 硬件产品 · 钢铁蓝
+     settings → 系统精密 · 岩石灰 + 琥珀点缀
+   ================================================================ */
+
+:root {
+  --bg: #f3f8fc;
+  --bg-warm: #f7fbfc;
+  --surface: #ffffff;
+  --surface-alt: #f5faff;
+  --surface-hover: #eef6fb;
+
+  --primary: #0ea5e9;
+  --primary-hover: #0284c7;
+  --primary-light: #38bdf8;
+  --primary-soft: #e0f2fe;
+  --primary-mist: #bae6fd;
+  --primary-deep: #0369a1;
+
+  --accent: #14b8a6;
+  --accent-hover: #0d9488;
+  --accent-soft: #ccfbf1;
+  --accent-mist: #99f6e4;
+
+  --success: #10b981;
+  --success-soft: #ecfdf5;
+  --warning: #f59e0b;
+  --warning-soft: #fffbeb;
+  --danger: #ef4444;
+  --danger-soft: #fef2f2;
+
+  --text: #1e3a4c;
+  --text-heavy: #0c1e2b;
+  --text-secondary: #5b7385;
+  --text-muted: #8aa0b2;
+  --text-placeholder: #a8bdd0;
+
+  --border: #d9e8f2;
+  --border-light: #eaf3f9;
+  --border-focus: #7dd3fc;
+
+  --shadow-glow: 0 0 0 3px rgba(14, 165, 233, 0.14);
+  --shadow-glow-lg: 0 0 28px rgba(14, 165, 233, 0.16);
+  --shadow-accent: 0 0 0 3px rgba(20, 184, 166, 0.14);
+
+  --mod-accent: var(--primary);
+  --mod-soft: var(--primary-soft);
+  --mod-glow: rgba(14, 165, 233, 0.14);
+  --mod-grad: linear-gradient(135deg, #38bdf8, #0ea5e9 45%, #0284c7);
+
+  --chat-accent: #0284c7;
+  --chat-glow: rgba(2, 132, 199, 0.14);
+  --kb-accent: #0d9488;
+  --kb-glow: rgba(13, 148, 136, 0.12);
+  --device-accent: #2563eb;
+  --device-glow: rgba(37, 99, 235, 0.12);
+  --settings-accent: #64748b;
+  --settings-glow: rgba(100, 116, 139, 0.12);
+}
+
+::selection {
+  background: rgba(14, 165, 233, 0.18);
+  color: var(--primary-deep);
+}
+
+/* ── 模块主题（main[data-view]）── */
+.main[data-view="chat"] {
+  --mod-accent: var(--chat-accent);
+  --mod-soft: #e0f2fe;
+  --mod-glow: var(--chat-glow);
+  --mod-grad: linear-gradient(135deg, #7dd3fc, #0ea5e9 50%, #0369a1);
+}
+.main[data-view="kb"] {
+  --mod-accent: var(--kb-accent);
+  --mod-soft: #ccfbf1;
+  --mod-glow: var(--kb-glow);
+  --mod-grad: linear-gradient(135deg, #5eead4, #14b8a6 50%, #0f766e);
+}
+.main[data-view="devices"] {
+  --mod-accent: var(--device-accent);
+  --mod-soft: #dbeafe;
+  --mod-glow: var(--device-glow);
+  --mod-grad: linear-gradient(135deg, #93c5fd, #3b82f6 50%, #1d4ed8);
+}
+.main[data-view="settings"] {
+  --mod-accent: #475569;
+  --mod-soft: #f1f5f9;
+  --mod-glow: var(--settings-glow);
+  --mod-grad: linear-gradient(135deg, #94a3b8, #64748b 45%, #f59e0b);
+}
+
+.main[data-view="chat"] .content {
+  background:
+    radial-gradient(900px 320px at 10% -10%, rgba(125, 211, 252, 0.28), transparent 55%),
+    radial-gradient(700px 280px at 100% 0%, rgba(20, 184, 166, 0.1), transparent 50%),
+    linear-gradient(180deg, #f5fafd, #eef6fb);
+}
+.main[data-view="kb"] .content {
+  background:
+    radial-gradient(800px 300px at 0% 0%, rgba(45, 212, 191, 0.18), transparent 55%),
+    radial-gradient(600px 260px at 100% 10%, rgba(56, 189, 248, 0.1), transparent 50%),
+    linear-gradient(180deg, #f4fbfa, #eef8f6);
+}
+.main[data-view="devices"] .content {
+  background:
+    radial-gradient(820px 300px at 8% 0%, rgba(96, 165, 250, 0.22), transparent 55%),
+    linear-gradient(180deg, #f5f8ff, #eef3fb);
+}
+.main[data-view="settings"] .content {
+  background:
+    radial-gradient(700px 260px at 0% 0%, rgba(148, 163, 184, 0.18), transparent 50%),
+    radial-gradient(500px 220px at 100% 0%, rgba(245, 158, 11, 0.08), transparent 45%),
+    linear-gradient(180deg, #f8fafc, #f1f5f9);
+}
+
+/* ── 高对比模式 ── */
+html[data-contrast="on"] {
+  --bg: #e8f1f8;
+  --surface: #fff;
+  --text: #041018;
+  --text-heavy: #000;
+  --text-secondary: #1e3a4c;
+  --text-muted: #334155;
+  --border: #7dd3fc;
+  --border-light: #bae6fd;
+  --primary: #0369a1;
+  --primary-deep: #0c4a6e;
+}
+html[data-contrast="on"] .sidebar,
+html[data-contrast="on"] .midbar,
+html[data-contrast="on"] .card,
+html[data-contrast="on"] .device-card,
+html[data-contrast="on"] .kpi-card {
+  border-width: 1.5px;
+  border-color: #7c9bb0;
+}
+html[data-contrast="on"] .nav-item.active {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+/* ── Ambient 氛围底 ── */
+.app-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(1200px 500px at 0% -20%, rgba(56, 189, 248, 0.16), transparent 55%),
+    radial-gradient(900px 420px at 100% 0%, rgba(20, 184, 166, 0.1), transparent 50%),
+    var(--bg);
+}
+.app-ambient::before {
+  content: "";
+  position: absolute;
+  width: 40vmax;
+  height: 40vmax;
+  left: -8%;
+  top: -12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.35), transparent 70%);
+  animation: ambientFloat 18s ease-in-out infinite;
+}
+.app-ambient::after {
+  content: "";
+  position: absolute;
+  width: 32vmax;
+  height: 32vmax;
+  right: -6%;
+  bottom: 5%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.22), transparent 70%);
+  animation: ambientFloat 22s ease-in-out infinite reverse;
+}
+@keyframes ambientFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(3%, 2%) scale(1.06); }
+}
+.app > .sidebar,
+.app > .midbar,
+.app > .main {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Brand / Nav 品牌刷新 ── */
+.brand-logo {
+  background: var(--mod-grad) !important;
+  box-shadow:
+    0 8px 22px rgba(14, 165, 233, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.2) inset !important;
+}
+.brand-logo::after {
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.45), transparent 60%, rgba(14, 165, 233, 0.35)) !important;
+}
+.nav-item.active {
+  background: var(--mod-soft) !important;
+  color: var(--mod-accent) !important;
+  box-shadow: inset 3px 0 0 var(--mod-accent);
+}
+.nav-item.active .nav-ico {
+  background: var(--mod-grad) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 16px var(--mod-glow);
+}
+.nav-item:hover:not(.active) {
+  background: rgba(14, 165, 233, 0.06);
+}
+
+/* ── 流光边框按钮 / Topbar ── */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+.btn.send-ico,
+.btn.block.new-chat {
+  background: var(--mod-grad) !important;
+  border: 0 !important;
+  color: #fff !important;
+  box-shadow: 0 8px 20px var(--mod-glow) !important;
+}
+.top-actions .meta-chip.trace {
+  background: var(--mod-soft);
+  color: var(--mod-accent);
+  border-color: transparent;
+}
+.btn-contrast {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: .2s var(--ease-out);
+}
+.btn-contrast:hover {
+  border-color: var(--primary-mist);
+  color: var(--primary-deep);
+  background: var(--primary-soft);
+}
+html[data-contrast="on"] .btn-contrast {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* ── Glass 升级 ── */
+.glass,
+.composer.glass {
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  box-shadow:
+    0 10px 30px rgba(14, 116, 144, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+.composer.glass:focus-within {
+  border-color: var(--primary-light) !important;
+  box-shadow:
+    0 0 0 4px rgba(14, 165, 233, 0.12),
+    0 12px 28px rgba(14, 116, 144, 0.1) !important;
+}
+
+/* ── Chat Hero：铺满问答容器，去掉内嵌卡片留白 ── */
+.chat-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 !important;
+  padding: 48px 32px 36px !important;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.55), rgba(224, 242, 254, 0.35)) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.chat-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  padding: 0;
+  background: linear-gradient(120deg, rgba(56, 189, 248, 0.18), transparent 40%, rgba(20, 184, 166, 0.12));
+  -webkit-mask: none;
+  mask: none;
+  pointer-events: none;
+  animation: borderFlow 6s linear infinite;
+  opacity: 0.7;
+}
+@keyframes borderFlow {
+  0% { filter: hue-rotate(0deg); opacity: 0.85; }
+  50% { opacity: 1; }
+  100% { filter: hue-rotate(25deg); opacity: 0.85; }
+}
+.chat-hero h1 {
+  background: linear-gradient(105deg, #0c4a6e 10%, #0284c7 45%, #0d9488 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  letter-spacing: 0.02em;
+}
+.quick-tags .chip {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid var(--border) !important;
+  transition: transform .18s var(--ease-spring), box-shadow .18s ease, border-color .18s ease !important;
+}
+.quick-tags .chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-mist) !important;
+  box-shadow: 0 8px 18px rgba(14, 165, 233, 0.12);
+  color: var(--primary-deep);
+}
+
+/* ── 气泡 / 打字 ── */
+.bubble.user {
+  background: var(--mod-grad) !important;
+  box-shadow: 0 10px 24px var(--mod-glow) !important;
+}
+.bubble.bot {
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-light) !important;
+  box-shadow: var(--shadow-sm);
+}
+.typing-indicator span {
+  background: var(--mod-accent) !important;
+}
+
+/* ── 知识卡片玻璃 + 倾斜宿主 ── */
+.card {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(217, 232, 242, 0.9) !important;
+  transition: box-shadow .2s ease, border-color .2s ease !important;
+}
+.card:hover {
+  border-color: rgba(45, 212, 191, 0.55) !important;
+  box-shadow: 0 16px 36px rgba(13, 148, 136, 0.12) !important;
+}
+.card-tilt {
+  transform-style: preserve-3d;
+  perspective: 800px;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+}
+.card-tilt .card {
+  height: 100%;
+  width: 100%;
+  transform: rotateX(var(--rot-x, 0deg)) rotateY(var(--rot-y, 0deg));
+  will-change: transform;
+}
+
+/* ── 硬件 3D / KPI ── */
+.device-card-3d .device-card {
+  background: linear-gradient(165deg, #fff, #f0f7ff) !important;
+  border: 1px solid #dbeafe !important;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.08) !important;
+}
+.device-status-dot.active {
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2), 0 0 12px rgba(16, 185, 129, 0.45);
+}
+.kpi-card {
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-light) !important;
+  position: relative;
+  overflow: hidden;
+}
+.kpi-card::after {
+  content: "";
+  position: absolute;
+  inset: auto -20% -40% auto;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--mod-glow), transparent 70%);
+  pointer-events: none;
+}
+.kpi-icon.chunks { background: #e0f2fe !important; color: #0284c7 !important; }
+.kpi-icon.dims { background: #ccfbf1 !important; color: #0d9488 !important; }
+.kpi-icon.updated { background: #fff7ed !important; color: #ea580c !important; }
+.kpi-icon.status { background: #ecfdf5 !important; color: #059669 !important; }
+.kpi-ico-svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── 流光条（模块顶栏装饰）── */
+.mod-rail {
+  height: 3px;
+  width: 100%;
+  border-radius: 999px;
+  margin: 0 0 12px;
+  background: linear-gradient(90deg, transparent, var(--mod-accent), var(--accent), transparent);
+  background-size: 200% 100%;
+  animation: railShine 3.2s linear infinite;
+  opacity: 0.85;
+}
+@keyframes railShine {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+/* ── 视图过渡增强 ── */
+.content.crossfade-out {
+  opacity: 0;
+  transform: translateY(8px) scale(0.992);
+  filter: blur(2px);
+  transition: opacity .18s ease, transform .18s ease, filter .18s ease;
+}
+.content.crossfade-in {
+  animation: viewIn .28s var(--ease-out) both;
+}
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); filter: blur(3px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* ── Midbar / Settings 精细化 ── */
+.midbar {
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(12px);
+}
+.settings-table {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+}
+.settings-table tr.settings-group-title td {
+  background: linear-gradient(90deg, var(--mod-soft), transparent 70%);
+  color: var(--mod-accent);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 12px 16px 8px;
+  border-bottom: 1px solid var(--border-light);
+}
+.settings-table tr.settings-group-title td::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--mod-grad);
+  box-shadow: 0 0 0 3px var(--mod-glow);
+  vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-ambient::before,
+  .app-ambient::after,
+  .particle,
+  .mod-rail,
+  .bubble.user::after,
+  .chat-hero::before {
+    animation: none !important;
+  }
+}
